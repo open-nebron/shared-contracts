@@ -1,0 +1,11 @@
+{
+  "$id": "core.user.unverified",
+  "type": "object",
+  "required": ["userId", "by", "at"],
+  "properties": {
+    "userId": { "type": "string" },
+    "by":     { "type": "string" },
+    "at":     { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

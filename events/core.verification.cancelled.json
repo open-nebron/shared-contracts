@@ -1,0 +1,11 @@
+{
+  "$id": "core.verification.cancelled",
+  "type": "object",
+  "required": ["requestId", "userId", "at"],
+  "properties": {
+    "requestId": { "type": "string" },
+    "userId":    { "type": "string" },
+    "at":        { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

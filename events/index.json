@@ -79,5 +79,10 @@
   "spaces.channel.created":        "./spaces.channel.created.json",
   "spaces.channel.updated":        "./spaces.channel.updated.json",
   "spaces.channel.deleted":        "./spaces.channel.deleted.json",
-  "spaces.channel.permissions.changed": "./spaces.channel.permissions.changed.json"
+  "spaces.channel.permissions.changed": "./spaces.channel.permissions.changed.json",
+  "core.verification.requested":  "./core.verification.requested.json",
+  "core.verification.cancelled":  "./core.verification.cancelled.json",
+  "core.user.verified":           "./core.user.verified.json",
+  "core.verification.rejected":   "./core.verification.rejected.json",
+  "core.user.unverified":         "./core.user.unverified.json"
 }

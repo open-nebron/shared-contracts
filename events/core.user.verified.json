@@ -1,0 +1,12 @@
+{
+  "$id": "core.user.verified",
+  "type": "object",
+  "required": ["userId", "category", "verifiedBy", "at"],
+  "properties": {
+    "userId":     { "type": "string" },
+    "category":   { "type": "string" },
+    "verifiedBy": { "type": "string" },
+    "at":         { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

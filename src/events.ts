@@ -24,6 +24,7 @@ export const CoreProfileUpdatedSchema = z
     username: z.string().optional(),
     name: z.string().nullable().optional(),
     avatarUrl: z.string().nullable().optional(),
+    verified: z.boolean().optional(),
     updatedAt: z.string().datetime(),
   })
   .strict();
@@ -900,6 +901,75 @@ export const CoreCommentReactionRemovedEventSchema = z.object({
   payload: CoreCommentReactionRemovedSchema,
 });
 
+export const CoreVerificationRequestedSchema = z
+  .object({
+    requestId: z.string(),
+    userId: z.string(),
+    category: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreVerificationRequested = z.infer<typeof CoreVerificationRequestedSchema>;
+
+export const CoreVerificationCancelledSchema = z
+  .object({
+    requestId: z.string(),
+    userId: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreVerificationCancelled = z.infer<typeof CoreVerificationCancelledSchema>;
+
+export const CoreUserVerifiedSchema = z
+  .object({
+    userId: z.string(),
+    category: z.string(),
+    verifiedBy: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreUserVerified = z.infer<typeof CoreUserVerifiedSchema>;
+
+export const CoreVerificationRejectedSchema = z
+  .object({
+    requestId: z.string(),
+    userId: z.string(),
+    reason: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreVerificationRejected = z.infer<typeof CoreVerificationRejectedSchema>;
+
+export const CoreUserUnverifiedSchema = z
+  .object({
+    userId: z.string(),
+    by: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreUserUnverified = z.infer<typeof CoreUserUnverifiedSchema>;
+
+export const CoreVerificationRequestedEventSchema = z.object({
+  type: z.literal('core.verification.requested'),
+  payload: CoreVerificationRequestedSchema,
+});
+export const CoreVerificationCancelledEventSchema = z.object({
+  type: z.literal('core.verification.cancelled'),
+  payload: CoreVerificationCancelledSchema,
+});
+export const CoreUserVerifiedEventSchema = z.object({
+  type: z.literal('core.user.verified'),
+  payload: CoreUserVerifiedSchema,
+});
+export const CoreVerificationRejectedEventSchema = z.object({
+  type: z.literal('core.verification.rejected'),
+  payload: CoreVerificationRejectedSchema,
+});
+export const CoreUserUnverifiedEventSchema = z.object({
+  type: z.literal('core.user.unverified'),
+  payload: CoreUserUnverifiedSchema,
+});
+
 export const CoreUserMentionedEventSchema = z.object({
   type: z.literal('core.user.mentioned'),
   payload: CoreUserMentionedSchema,
@@ -1324,6 +1394,11 @@ export const EventSchema = z.discriminatedUnion('type', [
   SpacesChannelUpdatedEventSchema,
   SpacesChannelDeletedEventSchema,
   SpacesChannelPermissionsChangedEventSchema,
+  CoreVerificationRequestedEventSchema,
+  CoreVerificationCancelledEventSchema,
+  CoreUserVerifiedEventSchema,
+  CoreVerificationRejectedEventSchema,
+  CoreUserUnverifiedEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1410,7 +1485,12 @@ export type NebronEvent =
   | { type: 'spaces.channel.updated'; payload: SpacesChannelUpdated }
   | { type: 'spaces.channel.deleted'; payload: SpacesChannelDeleted }
   | { type: 'spaces.channel.permissions.changed'; payload: SpacesChannelPermissionsChanged }
-  | { type: 'auth.session.revoked_device'; payload: AuthSessionRevokedDevice };
+  | { type: 'auth.session.revoked_device'; payload: AuthSessionRevokedDevice }
+  | { type: 'core.verification.requested'; payload: CoreVerificationRequested }
+  | { type: 'core.verification.cancelled'; payload: CoreVerificationCancelled }
+  | { type: 'core.user.verified'; payload: CoreUserVerified }
+  | { type: 'core.verification.rejected'; payload: CoreVerificationRejected }
+  | { type: 'core.user.unverified'; payload: CoreUserUnverified };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

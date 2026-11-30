@@ -1804,4 +1804,46 @@ describe('Event Schemas and parseEvent', () => {
       expect(result.success).toBe(false);
     });
   });
+
+  describe('B1-1 verification events', () => {
+    it('validates all 5 verification lifecycle events and core.profile.updated.verified', () => {
+      const at = '2026-11-30T15:00:00.000Z';
+      expect(
+        parseEvent({
+          type: 'core.verification.requested',
+          payload: { requestId: 'req_1', userId: 'u1', category: 'creator', at },
+        }).type
+      ).toBe('core.verification.requested');
+      expect(
+        parseEvent({
+          type: 'core.verification.cancelled',
+          payload: { requestId: 'req_1', userId: 'u1', at },
+        }).type
+      ).toBe('core.verification.cancelled');
+      expect(
+        parseEvent({
+          type: 'core.user.verified',
+          payload: { userId: 'u1', category: 'creator', verifiedBy: 'admin_1', at },
+        }).type
+      ).toBe('core.user.verified');
+      expect(
+        parseEvent({
+          type: 'core.verification.rejected',
+          payload: { requestId: 'req_1', userId: 'u1', reason: 'Insufficient proof provided', at },
+        }).type
+      ).toBe('core.verification.rejected');
+      expect(
+        parseEvent({
+          type: 'core.user.unverified',
+          payload: { userId: 'u1', by: 'admin_1', at },
+        }).type
+      ).toBe('core.user.unverified');
+      expect(
+        parseEvent({
+          type: 'core.profile.updated',
+          payload: { userId: 'u1', verified: true, updatedAt: at },
+        }).type
+      ).toBe('core.profile.updated');
+    });
+  });
 });
