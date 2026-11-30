@@ -1,0 +1,12 @@
+{
+  "$id": "core.hashtag.banned",
+  "type": "object",
+  "required": ["tag", "bannedBy", "reason", "at"],
+  "properties": {
+    "tag":      { "type": "string" },
+    "bannedBy": { "type": "string" },
+    "reason":   { "type": "string" },
+    "at":       { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

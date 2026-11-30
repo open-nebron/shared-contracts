@@ -84,5 +84,10 @@
   "core.verification.cancelled":  "./core.verification.cancelled.json",
   "core.user.verified":           "./core.user.verified.json",
   "core.verification.rejected":   "./core.verification.rejected.json",
-  "core.user.unverified":         "./core.user.unverified.json"
+  "core.user.unverified":         "./core.user.unverified.json",
+  "core.hashtag.followed":        "./core.hashtag.followed.json",
+  "core.hashtag.unfollowed":      "./core.hashtag.unfollowed.json",
+  "core.hashtag.banned":          "./core.hashtag.banned.json",
+  "core.hashtag.unbanned":        "./core.hashtag.unbanned.json",
+  "core.moderation.queued":       "./core.moderation.queued.json"
 }

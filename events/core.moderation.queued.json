@@ -1,0 +1,14 @@
+{
+  "$id": "core.moderation.queued",
+  "type": "object",
+  "required": ["queueId", "type", "contentId", "authorId", "reason", "at"],
+  "properties": {
+    "queueId":   { "type": "string" },
+    "type":      { "type": "string", "enum": ["post", "comment", "reel"] },
+    "contentId": { "type": "string" },
+    "authorId":  { "type": "string" },
+    "reason":    { "type": "string" },
+    "at":        { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1846,4 +1846,47 @@ describe('Event Schemas and parseEvent', () => {
       ).toBe('core.profile.updated');
     });
   });
+
+  describe('B1-2 hashtag follow & moderation events', () => {
+    it('validates all 5 hashtag follow and moderation events', () => {
+      const at = '2026-11-30T16:00:00.000Z';
+      expect(
+        parseEvent({
+          type: 'core.hashtag.followed',
+          payload: { userId: 'u1', tag: 'photography', at },
+        }).type
+      ).toBe('core.hashtag.followed');
+      expect(
+        parseEvent({
+          type: 'core.hashtag.unfollowed',
+          payload: { userId: 'u1', tag: 'photography', at },
+        }).type
+      ).toBe('core.hashtag.unfollowed');
+      expect(
+        parseEvent({
+          type: 'core.hashtag.banned',
+          payload: { tag: 'spam', bannedBy: 'admin_1', reason: 'Repeated spam usage', at },
+        }).type
+      ).toBe('core.hashtag.banned');
+      expect(
+        parseEvent({
+          type: 'core.hashtag.unbanned',
+          payload: { tag: 'spam', unbannedBy: 'admin_1', at },
+        }).type
+      ).toBe('core.hashtag.unbanned');
+      expect(
+        parseEvent({
+          type: 'core.moderation.queued',
+          payload: {
+            queueId: 'q1',
+            type: 'post',
+            contentId: 'p1',
+            authorId: 'u1',
+            reason: 'banned_hashtag',
+            at,
+          },
+        }).type
+      ).toBe('core.moderation.queued');
+    });
+  });
 });

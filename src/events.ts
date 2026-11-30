@@ -970,6 +970,76 @@ export const CoreUserUnverifiedEventSchema = z.object({
   payload: CoreUserUnverifiedSchema,
 });
 
+export const CoreHashtagFollowedSchema = z
+  .object({
+    userId: z.string(),
+    tag: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreHashtagFollowed = z.infer<typeof CoreHashtagFollowedSchema>;
+
+export const CoreHashtagUnfollowedSchema = z
+  .object({
+    userId: z.string(),
+    tag: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreHashtagUnfollowed = z.infer<typeof CoreHashtagUnfollowedSchema>;
+
+export const CoreHashtagBannedSchema = z
+  .object({
+    tag: z.string(),
+    bannedBy: z.string(),
+    reason: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreHashtagBanned = z.infer<typeof CoreHashtagBannedSchema>;
+
+export const CoreHashtagUnbannedSchema = z
+  .object({
+    tag: z.string(),
+    unbannedBy: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreHashtagUnbanned = z.infer<typeof CoreHashtagUnbannedSchema>;
+
+export const CoreModerationQueuedSchema = z
+  .object({
+    queueId: z.string(),
+    type: z.enum(['post', 'comment', 'reel']),
+    contentId: z.string(),
+    authorId: z.string(),
+    reason: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreModerationQueued = z.infer<typeof CoreModerationQueuedSchema>;
+
+export const CoreHashtagFollowedEventSchema = z.object({
+  type: z.literal('core.hashtag.followed'),
+  payload: CoreHashtagFollowedSchema,
+});
+export const CoreHashtagUnfollowedEventSchema = z.object({
+  type: z.literal('core.hashtag.unfollowed'),
+  payload: CoreHashtagUnfollowedSchema,
+});
+export const CoreHashtagBannedEventSchema = z.object({
+  type: z.literal('core.hashtag.banned'),
+  payload: CoreHashtagBannedSchema,
+});
+export const CoreHashtagUnbannedEventSchema = z.object({
+  type: z.literal('core.hashtag.unbanned'),
+  payload: CoreHashtagUnbannedSchema,
+});
+export const CoreModerationQueuedEventSchema = z.object({
+  type: z.literal('core.moderation.queued'),
+  payload: CoreModerationQueuedSchema,
+});
+
 export const CoreUserMentionedEventSchema = z.object({
   type: z.literal('core.user.mentioned'),
   payload: CoreUserMentionedSchema,
@@ -1399,6 +1469,11 @@ export const EventSchema = z.discriminatedUnion('type', [
   CoreUserVerifiedEventSchema,
   CoreVerificationRejectedEventSchema,
   CoreUserUnverifiedEventSchema,
+  CoreHashtagFollowedEventSchema,
+  CoreHashtagUnfollowedEventSchema,
+  CoreHashtagBannedEventSchema,
+  CoreHashtagUnbannedEventSchema,
+  CoreModerationQueuedEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1490,7 +1565,12 @@ export type NebronEvent =
   | { type: 'core.verification.cancelled'; payload: CoreVerificationCancelled }
   | { type: 'core.user.verified'; payload: CoreUserVerified }
   | { type: 'core.verification.rejected'; payload: CoreVerificationRejected }
-  | { type: 'core.user.unverified'; payload: CoreUserUnverified };
+  | { type: 'core.user.unverified'; payload: CoreUserUnverified }
+  | { type: 'core.hashtag.followed'; payload: CoreHashtagFollowed }
+  | { type: 'core.hashtag.unfollowed'; payload: CoreHashtagUnfollowed }
+  | { type: 'core.hashtag.banned'; payload: CoreHashtagBanned }
+  | { type: 'core.hashtag.unbanned'; payload: CoreHashtagUnbanned }
+  | { type: 'core.moderation.queued'; payload: CoreModerationQueued };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

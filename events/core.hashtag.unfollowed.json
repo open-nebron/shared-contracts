@@ -1,0 +1,11 @@
+{
+  "$id": "core.hashtag.unfollowed",
+  "type": "object",
+  "required": ["userId", "tag", "at"],
+  "properties": {
+    "userId": { "type": "string" },
+    "tag":    { "type": "string" },
+    "at":     { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
