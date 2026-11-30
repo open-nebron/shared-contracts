@@ -1019,6 +1019,17 @@ export const CoreModerationQueuedSchema = z
   .strict();
 export type CoreModerationQueued = z.infer<typeof CoreModerationQueuedSchema>;
 
+export const ChatMessageMentionedSchema = z
+  .object({
+    messageId: z.string(),
+    conversationId: z.string(),
+    mentionedUserId: z.string(),
+    senderId: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type ChatMessageMentioned = z.infer<typeof ChatMessageMentionedSchema>;
+
 export const CoreHashtagFollowedEventSchema = z.object({
   type: z.literal('core.hashtag.followed'),
   payload: CoreHashtagFollowedSchema,
@@ -1038,6 +1049,10 @@ export const CoreHashtagUnbannedEventSchema = z.object({
 export const CoreModerationQueuedEventSchema = z.object({
   type: z.literal('core.moderation.queued'),
   payload: CoreModerationQueuedSchema,
+});
+export const ChatMessageMentionedEventSchema = z.object({
+  type: z.literal('chat.message.mentioned'),
+  payload: ChatMessageMentionedSchema,
 });
 
 export const CoreUserMentionedEventSchema = z.object({
@@ -1474,6 +1489,7 @@ export const EventSchema = z.discriminatedUnion('type', [
   CoreHashtagBannedEventSchema,
   CoreHashtagUnbannedEventSchema,
   CoreModerationQueuedEventSchema,
+  ChatMessageMentionedEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1570,7 +1586,8 @@ export type NebronEvent =
   | { type: 'core.hashtag.unfollowed'; payload: CoreHashtagUnfollowed }
   | { type: 'core.hashtag.banned'; payload: CoreHashtagBanned }
   | { type: 'core.hashtag.unbanned'; payload: CoreHashtagUnbanned }
-  | { type: 'core.moderation.queued'; payload: CoreModerationQueued };
+  | { type: 'core.moderation.queued'; payload: CoreModerationQueued }
+  | { type: 'chat.message.mentioned'; payload: ChatMessageMentioned };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

@@ -89,5 +89,6 @@
   "core.hashtag.unfollowed":      "./core.hashtag.unfollowed.json",
   "core.hashtag.banned":          "./core.hashtag.banned.json",
   "core.hashtag.unbanned":        "./core.hashtag.unbanned.json",
-  "core.moderation.queued":       "./core.moderation.queued.json"
+  "core.moderation.queued":       "./core.moderation.queued.json",
+  "chat.message.mentioned":       "./chat.message.mentioned.json"
 }

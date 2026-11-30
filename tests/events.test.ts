@@ -1889,4 +1889,22 @@ describe('Event Schemas and parseEvent', () => {
       ).toBe('core.moderation.queued');
     });
   });
+
+  describe('B1-3 DM mention event', () => {
+    it('validates chat.message.mentioned event', () => {
+      const at = '2026-11-30T16:30:00.000Z';
+      expect(
+        parseEvent({
+          type: 'chat.message.mentioned',
+          payload: {
+            messageId: 'msg_1',
+            conversationId: 'conv_1',
+            mentionedUserId: 'u2',
+            senderId: 'u1',
+            at,
+          },
+        }).type
+      ).toBe('chat.message.mentioned');
+    });
+  });
 });

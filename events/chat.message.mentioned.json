@@ -1,0 +1,13 @@
+{
+  "$id": "chat.message.mentioned",
+  "type": "object",
+  "required": ["messageId", "conversationId", "mentionedUserId", "senderId", "at"],
+  "properties": {
+    "messageId":       { "type": "string" },
+    "conversationId":  { "type": "string" },
+    "mentionedUserId": { "type": "string" },
+    "senderId":        { "type": "string" },
+    "at":              { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
