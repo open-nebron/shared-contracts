@@ -1,0 +1,12 @@
+{
+  "$id": "core.follow_request.cancelled",
+  "type": "object",
+  "required": ["requestId", "requesterId", "targetId", "at"],
+  "properties": {
+    "requestId":   { "type": "string" },
+    "requesterId": { "type": "string" },
+    "targetId":    { "type": "string" },
+    "at":          { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+{
+  "$id": "core.user.privacy_changed",
+  "type": "object",
+  "required": ["userId", "isPrivate", "at"],
+  "properties": {
+    "userId":    { "type": "string" },
+    "isPrivate": { "type": "boolean" },
+    "at":        { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

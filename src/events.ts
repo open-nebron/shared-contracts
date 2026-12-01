@@ -1030,6 +1030,25 @@ export const ChatMessageMentionedSchema = z
   .strict();
 export type ChatMessageMentioned = z.infer<typeof ChatMessageMentionedSchema>;
 
+export const CoreUserPrivacyChangedSchema = z
+  .object({
+    userId: z.string(),
+    isPrivate: z.boolean(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreUserPrivacyChanged = z.infer<typeof CoreUserPrivacyChangedSchema>;
+
+export const CoreFollowRequestEventPayloadSchema = z
+  .object({
+    requestId: z.string(),
+    requesterId: z.string(),
+    targetId: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreFollowRequestEventPayload = z.infer<typeof CoreFollowRequestEventPayloadSchema>;
+
 export const CoreHashtagFollowedEventSchema = z.object({
   type: z.literal('core.hashtag.followed'),
   payload: CoreHashtagFollowedSchema,
@@ -1053,6 +1072,26 @@ export const CoreModerationQueuedEventSchema = z.object({
 export const ChatMessageMentionedEventSchema = z.object({
   type: z.literal('chat.message.mentioned'),
   payload: ChatMessageMentionedSchema,
+});
+export const CoreUserPrivacyChangedEventSchema = z.object({
+  type: z.literal('core.user.privacy_changed'),
+  payload: CoreUserPrivacyChangedSchema,
+});
+export const CoreFollowRequestCreatedEventSchema = z.object({
+  type: z.literal('core.follow_request.created'),
+  payload: CoreFollowRequestEventPayloadSchema,
+});
+export const CoreFollowRequestApprovedEventSchema = z.object({
+  type: z.literal('core.follow_request.approved'),
+  payload: CoreFollowRequestEventPayloadSchema,
+});
+export const CoreFollowRequestCancelledEventSchema = z.object({
+  type: z.literal('core.follow_request.cancelled'),
+  payload: CoreFollowRequestEventPayloadSchema,
+});
+export const CoreFollowRequestWithdrawnEventSchema = z.object({
+  type: z.literal('core.follow_request.withdrawn'),
+  payload: CoreFollowRequestEventPayloadSchema,
 });
 
 export const CoreUserMentionedEventSchema = z.object({
@@ -1490,6 +1529,11 @@ export const EventSchema = z.discriminatedUnion('type', [
   CoreHashtagUnbannedEventSchema,
   CoreModerationQueuedEventSchema,
   ChatMessageMentionedEventSchema,
+  CoreUserPrivacyChangedEventSchema,
+  CoreFollowRequestCreatedEventSchema,
+  CoreFollowRequestApprovedEventSchema,
+  CoreFollowRequestCancelledEventSchema,
+  CoreFollowRequestWithdrawnEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1587,7 +1631,12 @@ export type NebronEvent =
   | { type: 'core.hashtag.banned'; payload: CoreHashtagBanned }
   | { type: 'core.hashtag.unbanned'; payload: CoreHashtagUnbanned }
   | { type: 'core.moderation.queued'; payload: CoreModerationQueued }
-  | { type: 'chat.message.mentioned'; payload: ChatMessageMentioned };
+  | { type: 'chat.message.mentioned'; payload: ChatMessageMentioned }
+  | { type: 'core.user.privacy_changed'; payload: CoreUserPrivacyChanged }
+  | { type: 'core.follow_request.created'; payload: CoreFollowRequestEventPayload }
+  | { type: 'core.follow_request.approved'; payload: CoreFollowRequestEventPayload }
+  | { type: 'core.follow_request.cancelled'; payload: CoreFollowRequestEventPayload }
+  | { type: 'core.follow_request.withdrawn'; payload: CoreFollowRequestEventPayload };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

@@ -1907,4 +1907,29 @@ describe('Event Schemas and parseEvent', () => {
       ).toBe('chat.message.mentioned');
     });
   });
+
+  describe('B2-1 privacy & follow request events', () => {
+    it('validates all 5 privacy & follow_request events', () => {
+      const at = '2026-12-01T05:00:00.000Z';
+      expect(
+        parseEvent({
+          type: 'core.user.privacy_changed',
+          payload: { userId: 'u1', isPrivate: true, at },
+        }).type
+      ).toBe('core.user.privacy_changed');
+      for (const type of [
+        'core.follow_request.created',
+        'core.follow_request.approved',
+        'core.follow_request.cancelled',
+        'core.follow_request.withdrawn',
+      ] as const) {
+        expect(
+          parseEvent({
+            type,
+            payload: { requestId: 'req_1', requesterId: 'u1', targetId: 'u2', at },
+          }).type
+        ).toBe(type);
+      }
+    });
+  });
 });

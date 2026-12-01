@@ -90,5 +90,10 @@
   "core.hashtag.banned":          "./core.hashtag.banned.json",
   "core.hashtag.unbanned":        "./core.hashtag.unbanned.json",
   "core.moderation.queued":       "./core.moderation.queued.json",
-  "chat.message.mentioned":       "./chat.message.mentioned.json"
+  "chat.message.mentioned":       "./chat.message.mentioned.json",
+  "core.user.privacy_changed":    "./core.user.privacy_changed.json",
+  "core.follow_request.created":  "./core.follow_request.created.json",
+  "core.follow_request.approved": "./core.follow_request.approved.json",
+  "core.follow_request.cancelled": "./core.follow_request.cancelled.json",
+  "core.follow_request.withdrawn": "./core.follow_request.withdrawn.json"
 }
