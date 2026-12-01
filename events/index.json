@@ -95,5 +95,8 @@
   "core.follow_request.created":  "./core.follow_request.created.json",
   "core.follow_request.approved": "./core.follow_request.approved.json",
   "core.follow_request.cancelled": "./core.follow_request.cancelled.json",
-  "core.follow_request.withdrawn": "./core.follow_request.withdrawn.json"
+  "core.follow_request.withdrawn": "./core.follow_request.withdrawn.json",
+  "chat.message.pinned":           "./chat.message.pinned.json",
+  "chat.message.unpinned":         "./chat.message.unpinned.json",
+  "chat.message.system":           "./chat.message.system.json"
 }

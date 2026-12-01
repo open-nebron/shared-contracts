@@ -1,0 +1,26 @@
+{
+  "$id": "chat.message.pinned",
+  "type": "object",
+  "required": [
+    "conversationId",
+    "messageId",
+    "pinnedBy",
+    "at"
+  ],
+  "properties": {
+    "conversationId": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "pinnedBy": {
+      "type": "string"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

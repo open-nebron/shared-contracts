@@ -1,0 +1,26 @@
+{
+  "$id": "chat.message.unpinned",
+  "type": "object",
+  "required": [
+    "conversationId",
+    "messageId",
+    "by",
+    "at"
+  ],
+  "properties": {
+    "conversationId": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "by": {
+      "type": "string"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

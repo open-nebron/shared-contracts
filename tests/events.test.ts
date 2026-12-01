@@ -1932,4 +1932,34 @@ describe('Event Schemas and parseEvent', () => {
       }
     });
   });
+
+  describe('SPACES-1 chat pin and system events', () => {
+    it('validates chat.message.pinned, chat.message.unpinned, and chat.message.system', () => {
+      const at = '2026-12-01T15:00:00.000Z';
+      expect(
+        parseEvent({
+          type: 'chat.message.pinned',
+          payload: { conversationId: 'conv_1', messageId: 'msg_1', pinnedBy: 'u1', at },
+        }).type
+      ).toBe('chat.message.pinned');
+      expect(
+        parseEvent({
+          type: 'chat.message.unpinned',
+          payload: { conversationId: 'conv_1', messageId: 'msg_1', by: 'u1', at },
+        }).type
+      ).toBe('chat.message.unpinned');
+      expect(
+        parseEvent({
+          type: 'chat.message.system',
+          payload: {
+            conversationId: 'conv_1',
+            messageId: 'msg_sys_1',
+            systemType: 'member_joined',
+            metadata: { userId: 'u2', name: 'Alice' },
+            at,
+          },
+        }).type
+      ).toBe('chat.message.system');
+    });
+  });
 });

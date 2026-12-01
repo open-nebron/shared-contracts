@@ -1346,6 +1346,52 @@ export const SpacesChannelPermissionsChangedSchema = z
   .strict();
 export type SpacesChannelPermissionsChanged = z.infer<typeof SpacesChannelPermissionsChangedSchema>;
 
+export const ChatMessagePinnedSchema = z
+  .object({
+    conversationId: z.string(),
+    messageId: z.string(),
+    pinnedBy: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type ChatMessagePinned = z.infer<typeof ChatMessagePinnedSchema>;
+
+export const ChatMessageUnpinnedSchema = z
+  .object({
+    conversationId: z.string(),
+    messageId: z.string(),
+    by: z.string(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type ChatMessageUnpinned = z.infer<typeof ChatMessageUnpinnedSchema>;
+
+export const ChatMessageSystemSchema = z
+  .object({
+    conversationId: z.string(),
+    messageId: z.string(),
+    systemType: z.string(),
+    metadata: z.record(z.string(), z.unknown()),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type ChatMessageSystem = z.infer<typeof ChatMessageSystemSchema>;
+
+export const ChatMessagePinnedEventSchema = z.object({
+  type: z.literal('chat.message.pinned'),
+  payload: ChatMessagePinnedSchema,
+});
+
+export const ChatMessageUnpinnedEventSchema = z.object({
+  type: z.literal('chat.message.unpinned'),
+  payload: ChatMessageUnpinnedSchema,
+});
+
+export const ChatMessageSystemEventSchema = z.object({
+  type: z.literal('chat.message.system'),
+  payload: ChatMessageSystemSchema,
+});
+
 export const AuthSessionRevokedDeviceEventSchema = z.object({
   type: z.literal('auth.session.revoked_device'),
   payload: AuthSessionRevokedDeviceSchema,
@@ -1534,6 +1580,9 @@ export const EventSchema = z.discriminatedUnion('type', [
   CoreFollowRequestApprovedEventSchema,
   CoreFollowRequestCancelledEventSchema,
   CoreFollowRequestWithdrawnEventSchema,
+  ChatMessagePinnedEventSchema,
+  ChatMessageUnpinnedEventSchema,
+  ChatMessageSystemEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1636,7 +1685,10 @@ export type NebronEvent =
   | { type: 'core.follow_request.created'; payload: CoreFollowRequestEventPayload }
   | { type: 'core.follow_request.approved'; payload: CoreFollowRequestEventPayload }
   | { type: 'core.follow_request.cancelled'; payload: CoreFollowRequestEventPayload }
-  | { type: 'core.follow_request.withdrawn'; payload: CoreFollowRequestEventPayload };
+  | { type: 'core.follow_request.withdrawn'; payload: CoreFollowRequestEventPayload }
+  | { type: 'chat.message.pinned'; payload: ChatMessagePinned }
+  | { type: 'chat.message.unpinned'; payload: ChatMessageUnpinned }
+  | { type: 'chat.message.system'; payload: ChatMessageSystem };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

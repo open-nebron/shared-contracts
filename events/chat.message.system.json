@@ -1,0 +1,31 @@
+{
+  "$id": "chat.message.system",
+  "type": "object",
+  "required": [
+    "conversationId",
+    "messageId",
+    "systemType",
+    "metadata",
+    "at"
+  ],
+  "properties": {
+    "conversationId": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "systemType": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
