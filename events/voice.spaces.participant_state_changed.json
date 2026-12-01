@@ -1,0 +1,52 @@
+{
+  "$id": "voice.spaces.participant_state_changed",
+  "type": "object",
+  "required": [
+    "spaceId",
+    "channelId",
+    "action",
+    "userId",
+    "at"
+  ],
+  "properties": {
+    "spaceId": {
+      "type": "string"
+    },
+    "channelId": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": ["joined", "left", "updated", "moved_afk"]
+    },
+    "userId": {
+      "type": "string"
+    },
+    "muted": {
+      "type": "boolean"
+    },
+    "deafened": {
+      "type": "boolean"
+    },
+    "serverMuted": {
+      "type": "boolean"
+    },
+    "serverDeafened": {
+      "type": "boolean"
+    },
+    "video": {
+      "type": "boolean"
+    },
+    "speaking": {
+      "type": "boolean"
+    },
+    "afkChannelId": {
+      "type": "string"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

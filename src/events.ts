@@ -1482,6 +1482,31 @@ export const SpacesChannelPermissionsChangedEventSchema = z.object({
   payload: SpacesChannelPermissionsChangedSchema,
 });
 
+export const VoiceSpacesParticipantStateChangedSchema = z
+  .object({
+    spaceId: z.string(),
+    channelId: z.string(),
+    action: z.enum(['joined', 'left', 'updated', 'moved_afk']),
+    userId: z.string(),
+    muted: z.boolean().optional(),
+    deafened: z.boolean().optional(),
+    serverMuted: z.boolean().optional(),
+    serverDeafened: z.boolean().optional(),
+    video: z.boolean().optional(),
+    speaking: z.boolean().optional(),
+    afkChannelId: z.string().optional(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type VoiceSpacesParticipantStateChanged = z.infer<
+  typeof VoiceSpacesParticipantStateChangedSchema
+>;
+
+export const VoiceSpacesParticipantStateChangedEventSchema = z.object({
+  type: z.literal('voice.spaces.participant_state_changed'),
+  payload: VoiceSpacesParticipantStateChangedSchema,
+});
+
 export const EventSchema = z.discriminatedUnion('type', [
   AuthUserRegisteredEventSchema,
   AuthSessionRevokedEventSchema,
@@ -1583,6 +1608,7 @@ export const EventSchema = z.discriminatedUnion('type', [
   ChatMessagePinnedEventSchema,
   ChatMessageUnpinnedEventSchema,
   ChatMessageSystemEventSchema,
+  VoiceSpacesParticipantStateChangedEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1688,7 +1714,8 @@ export type NebronEvent =
   | { type: 'core.follow_request.withdrawn'; payload: CoreFollowRequestEventPayload }
   | { type: 'chat.message.pinned'; payload: ChatMessagePinned }
   | { type: 'chat.message.unpinned'; payload: ChatMessageUnpinned }
-  | { type: 'chat.message.system'; payload: ChatMessageSystem };
+  | { type: 'chat.message.system'; payload: ChatMessageSystem }
+  | { type: 'voice.spaces.participant_state_changed'; payload: VoiceSpacesParticipantStateChanged };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.
