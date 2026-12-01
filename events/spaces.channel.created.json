@@ -5,7 +5,7 @@
   "properties": {
     "spaceId":   { "type": "string" },
     "channelId": { "type": "string" },
-    "kind":      { "type": "string", "enum": ["text", "voice"] },
+    "kind":      { "type": "string", "enum": ["text", "voice", "announcement", "forum"] },
     "name":      { "type": "string" },
     "at":        { "type": "string", "format": "date-time" }
   },

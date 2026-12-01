@@ -1309,7 +1309,7 @@ export const SpacesChannelCreatedSchema = z
   .object({
     spaceId: z.string(),
     channelId: z.string(),
-    kind: z.enum(['text', 'voice']),
+    kind: z.enum(['text', 'voice', 'announcement', 'forum']),
     name: z.string(),
     at: z.string().datetime(),
   })
