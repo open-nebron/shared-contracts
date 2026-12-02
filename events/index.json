@@ -98,5 +98,9 @@
   "core.follow_request.withdrawn": "./core.follow_request.withdrawn.json",
   "chat.message.pinned":           "./chat.message.pinned.json",
   "chat.message.unpinned":         "./chat.message.unpinned.json",
-  "chat.message.system":           "./chat.message.system.json"
+  "chat.message.system":           "./chat.message.system.json",
+  "core.live.started":             "./core.live.started.json",
+  "core.live.ended":               "./core.live.ended.json",
+  "core.live.chat":                "./core.live.chat.json",
+  "core.live.viewer_count":        "./core.live.viewer_count.json"
 }

@@ -1,0 +1,11 @@
+{
+  "$id": "core.live.viewer_count",
+  "type": "object",
+  "required": ["streamId", "count", "at"],
+  "properties": {
+    "streamId": { "type": "string" },
+    "count": { "type": "integer", "minimum": 0 },
+    "at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1962,4 +1962,56 @@ describe('Event Schemas and parseEvent', () => {
       ).toBe('chat.message.system');
     });
   });
+
+  describe('V6-6 live streaming events', () => {
+    it('validates core.live.started, core.live.ended, core.live.chat, and core.live.viewer_count', () => {
+      const at = '2026-12-02T15:00:00.000Z';
+      expect(
+        parseEvent({
+          type: 'core.live.started',
+          payload: {
+            streamId: 'stream_1',
+            hostId: 'host_1',
+            title: 'Live Q&A',
+            category: 'talk',
+            at,
+          },
+        }).type
+      ).toBe('core.live.started');
+      expect(
+        parseEvent({
+          type: 'core.live.ended',
+          payload: {
+            streamId: 'stream_1',
+            hostId: 'host_1',
+            durationSeconds: 120,
+            peakViewers: 45,
+            endReason: 'host_ended',
+            at,
+          },
+        }).type
+      ).toBe('core.live.ended');
+      expect(
+        parseEvent({
+          type: 'core.live.chat',
+          payload: {
+            streamId: 'stream_1',
+            userId: 'viewer_1',
+            body: 'Hello chat!',
+            at,
+          },
+        }).type
+      ).toBe('core.live.chat');
+      expect(
+        parseEvent({
+          type: 'core.live.viewer_count',
+          payload: {
+            streamId: 'stream_1',
+            count: 42,
+            at,
+          },
+        }).type
+      ).toBe('core.live.viewer_count');
+    });
+  });
 });

@@ -1507,6 +1507,73 @@ export const VoiceSpacesParticipantStateChangedEventSchema = z.object({
   payload: VoiceSpacesParticipantStateChangedSchema,
 });
 
+export const CoreLiveStartedSchema = z
+  .object({
+    streamId: z.string(),
+    hostId: z.string(),
+    title: z.string(),
+    category: z.enum(['gaming', 'music', 'talk', 'education', 'other']),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreLiveStarted = z.infer<typeof CoreLiveStartedSchema>;
+
+export const CoreLiveStartedEventSchema = z.object({
+  type: z.literal('core.live.started'),
+  payload: CoreLiveStartedSchema,
+});
+
+export const CoreLiveEndedSchema = z
+  .object({
+    streamId: z.string(),
+    hostId: z.string(),
+    durationSeconds: z.number().int().min(0),
+    peakViewers: z.number().int().min(0),
+    endReason: z.enum(['host_ended', 'livekit_closed', 'max_duration', 'error']),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreLiveEnded = z.infer<typeof CoreLiveEndedSchema>;
+
+export const CoreLiveEndedEventSchema = z.object({
+  type: z.literal('core.live.ended'),
+  payload: CoreLiveEndedSchema,
+});
+
+export const CoreLiveChatSchema = z
+  .object({
+    id: z.string().optional(),
+    streamId: z.string(),
+    userId: z.string(),
+    body: z.string(),
+    username: z.string().optional(),
+    name: z.string().nullable().optional(),
+    avatarUrl: z.string().nullable().optional(),
+    verified: z.boolean().optional(),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreLiveChat = z.infer<typeof CoreLiveChatSchema>;
+
+export const CoreLiveChatEventSchema = z.object({
+  type: z.literal('core.live.chat'),
+  payload: CoreLiveChatSchema,
+});
+
+export const CoreLiveViewerCountSchema = z
+  .object({
+    streamId: z.string(),
+    count: z.number().int().min(0),
+    at: z.string().datetime(),
+  })
+  .strict();
+export type CoreLiveViewerCount = z.infer<typeof CoreLiveViewerCountSchema>;
+
+export const CoreLiveViewerCountEventSchema = z.object({
+  type: z.literal('core.live.viewer_count'),
+  payload: CoreLiveViewerCountSchema,
+});
+
 export const EventSchema = z.discriminatedUnion('type', [
   AuthUserRegisteredEventSchema,
   AuthSessionRevokedEventSchema,
@@ -1609,6 +1676,10 @@ export const EventSchema = z.discriminatedUnion('type', [
   ChatMessageUnpinnedEventSchema,
   ChatMessageSystemEventSchema,
   VoiceSpacesParticipantStateChangedEventSchema,
+  CoreLiveStartedEventSchema,
+  CoreLiveEndedEventSchema,
+  CoreLiveChatEventSchema,
+  CoreLiveViewerCountEventSchema,
 ]);
 
 export type NebronEvent =
@@ -1715,7 +1786,11 @@ export type NebronEvent =
   | { type: 'chat.message.pinned'; payload: ChatMessagePinned }
   | { type: 'chat.message.unpinned'; payload: ChatMessageUnpinned }
   | { type: 'chat.message.system'; payload: ChatMessageSystem }
-  | { type: 'voice.spaces.participant_state_changed'; payload: VoiceSpacesParticipantStateChanged };
+  | { type: 'voice.spaces.participant_state_changed'; payload: VoiceSpacesParticipantStateChanged }
+  | { type: 'core.live.started'; payload: CoreLiveStarted }
+  | { type: 'core.live.ended'; payload: CoreLiveEnded }
+  | { type: 'core.live.chat'; payload: CoreLiveChat }
+  | { type: 'core.live.viewer_count'; payload: CoreLiveViewerCount };
 
 /**
  * Validates `{ type, payload }` against the corresponding event schema.

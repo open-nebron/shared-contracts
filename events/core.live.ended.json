@@ -1,0 +1,14 @@
+{
+  "$id": "core.live.ended",
+  "type": "object",
+  "required": ["streamId", "hostId", "durationSeconds", "peakViewers", "endReason", "at"],
+  "properties": {
+    "streamId": { "type": "string" },
+    "hostId": { "type": "string" },
+    "durationSeconds": { "type": "integer", "minimum": 0 },
+    "peakViewers": { "type": "integer", "minimum": 0 },
+    "endReason": { "type": "string", "enum": ["host_ended", "livekit_closed", "max_duration", "error"] },
+    "at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

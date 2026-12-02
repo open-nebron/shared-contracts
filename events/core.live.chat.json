@@ -1,0 +1,17 @@
+{
+  "$id": "core.live.chat",
+  "type": "object",
+  "required": ["streamId", "userId", "body", "at"],
+  "properties": {
+    "id": { "type": "string" },
+    "streamId": { "type": "string" },
+    "userId": { "type": "string" },
+    "body": { "type": "string" },
+    "username": { "type": "string" },
+    "name": { "type": ["string", "null"] },
+    "avatarUrl": { "type": ["string", "null"] },
+    "verified": { "type": "boolean" },
+    "at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

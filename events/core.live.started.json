@@ -1,0 +1,13 @@
+{
+  "$id": "core.live.started",
+  "type": "object",
+  "required": ["streamId", "hostId", "title", "category", "at"],
+  "properties": {
+    "streamId": { "type": "string" },
+    "hostId": { "type": "string" },
+    "title": { "type": "string" },
+    "category": { "type": "string", "enum": ["gaming", "music", "talk", "education", "other"] },
+    "at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
